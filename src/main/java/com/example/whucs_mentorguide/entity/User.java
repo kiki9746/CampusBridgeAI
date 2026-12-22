@@ -52,6 +52,12 @@ public class User {
     @TableField("teacher_id")
     private Integer teacherId;
 
+    @TableField("teacher_certified")
+    private Integer teacherCertified;
+
+    @TableField("status")
+    private String status;
+
     public String getPassword() {
         return password;
     }
