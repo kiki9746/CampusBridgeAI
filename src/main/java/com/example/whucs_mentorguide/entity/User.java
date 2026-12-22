@@ -46,6 +46,12 @@ public class User {
     @TableField("personimage")
     private String personImage;
 
+    @TableField("role")
+    private String role;
+
+    @TableField("teacher_id")
+    private Integer teacherId;
+
     public String getPassword() {
         return password;
     }
