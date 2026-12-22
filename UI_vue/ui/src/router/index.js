@@ -149,6 +149,36 @@ const routes = [
     }
   },
   {
+    path: '/projects',
+    name: 'ProjectList',
+    component: () => import('@/views/projects/ProjectList.vue'),
+    meta: { title: '项目广场' }
+  },
+  {
+    path: '/projects/create',
+    name: 'ProjectCreate',
+    component: () => import('@/views/projects/ProjectCreate.vue'),
+    meta: { title: '发布项目', requiresAuth: true }
+  },
+  {
+    path: '/projects/:id',
+    name: 'ProjectDetail',
+    component: () => import('@/views/projects/ProjectDetail.vue'),
+    meta: { title: '项目详情' }
+  },
+  {
+    path: '/applications',
+    name: 'MyApplications',
+    component: () => import('@/views/projects/MyApplications.vue'),
+    meta: { title: '我的申请', requiresAuth: true }
+  },
+  {
+    path: '/applications/review',
+    name: 'ApplicationReview',
+    component: () => import('@/views/projects/ApplicationReview.vue'),
+    meta: { title: '申请审核', requiresAuth: true }
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'NotFound',
     component: NotFound,
@@ -166,7 +196,7 @@ const router = createRouter({
 // 路由守卫
 router.beforeEach(async (to, from, next) => {
   // 设置页面标题
-  document.title = to.meta.title ? `${to.meta.title} - 武汉大学计算机学院导师选择指南` : '武汉大学计算机学院导师选择指南'
+  document.title = to.meta.title ? `${to.meta.title} - 智学桥 CampusBridge · 信阳学院` : '智学桥 CampusBridge · 信阳学院'
 
   // 检查是否需要登录
   if (to.meta.requiresAuth) {

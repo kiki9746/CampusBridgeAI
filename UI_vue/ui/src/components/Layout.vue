@@ -9,7 +9,7 @@
         <div class="header-container glassmorphism">
           <div class="logo">
             <router-link to="/" class="logo-link">
-              <h1>ChooseYourMentor</h1>
+              <h1>智学桥 CampusBridge</h1>
             </router-link>
           </div>
           <div class="nav-menu">
@@ -22,6 +22,9 @@
             >
               <el-menu-item index="/">首页</el-menu-item>
               <el-menu-item index="/teachers">导师列表</el-menu-item>
+              <el-menu-item index="/projects">项目广场</el-menu-item>
+              <el-menu-item v-if="isTeacher" index="/applications/review">申请审核</el-menu-item>
+              <el-menu-item v-if="isLoggedIn" index="/applications">我的申请</el-menu-item>
               <el-menu-item index="/research">科研方向</el-menu-item>
               <el-menu-item index="/forum">论坛</el-menu-item>
               <el-menu-item index="/dataview">可视化</el-menu-item>
@@ -147,8 +150,14 @@ export default {
       return newsManagementRoute.meta.allowedRoles.includes(user.username)
     })
 
+    const isTeacher = computed(() => {
+      const user = store.state.user
+      return !!user && (user.role === 'TEACHER' || user.role === 'ADMIN')
+    })
+
     return {
-      hasNewsManagementPermission
+      hasNewsManagementPermission,
+      isTeacher
     }
   },
   computed: {
