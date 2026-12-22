@@ -56,57 +56,9 @@ export default {
       }
     },
     useLocalData() {
-      // 使用模拟数据
-      console.log('使用模拟数据')
-      this.teachers = [
-        {
-          id: 1,
-          name: '黄浩',
-          title: '教授',
-          research_area: '大数据挖掘与分析,机器学习',
-          profile_url: 'http://jszy.whu.edu.cn/huanghao',
-          department: '计算机科学与技术学院',
-          rank: '正高级'
-        },
-        {
-          id: 2,
-          name: '江桂佳',
-          title: '教授',
-          research_area: '大数据挖掘与分析,分布式系统',
-          profile_url: 'https://jszy.whu.edu.cn/jianggj',
-          department: '计算机科学与技术学院',
-          rank: '正高级'
-        },
-        {
-          id: 3,
-          name: '刘树波',
-          title: '教授',
-          research_area: '嵌入式系统,物联网及其应用',
-          profile_url: 'http://cs.whu.edu.cn/info/',
-          department: '计算机科学与技术学院',
-          rank: '正高级'
-        },
-        {
-          id: 4,
-          name: '刘咸威',
-          title: '教授',
-          research_area: '机器学习与智能交互,人工智能',
-          profile_url: 'http://cs.whu.edu.cn/info/',
-          department: '计算机科学与技术学院',
-          rank: '正高级'
-        },
-        {
-          id: 5,
-          name: '牛柱光',
-          title: '教授',
-          research_area: '大数据挖掘与分析,机器学习',
-          profile_url: 'http://cs.whu.edu.cn/info/',
-          department: '计算机科学与技术学院',
-          rank: '正高级'
-        }
-      ]
-
-      console.log('成功加载教师模拟数据:', this.teachers)
+      // 不使用任何写死的导师数据：接口不可用时明确进入错误状态，由页面提示重试
+      this.teachers = []
+      this.$message.error('导师数据加载失败，请检查后端服务后重试')
     },
     toggleTag(tag) {
       const index = this.selectedTags.indexOf(tag)

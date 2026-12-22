@@ -10,8 +10,7 @@
       <div class="about-content">
         <div class="section fade-in">
           <h3 class="section-title">项目介绍</h3>
-          <p class="section-text">基于大模型Agent的导师智能推荐系统是一个为学生提供导师选择参考的智能平台。本系统整合了学院导师信息，通过智能推荐算法，帮助学生找到最适合自己的导师。同时，本系统还融合了学科科研的
-          的多方面信息，为学生提供更加全面的参考。</p>
+          <p class="section-text">智学桥 CampusBridge AI 是面向信阳学院的校园学习与科研资源智能匹配平台。系统在导师检索与评价的基础上，提供科研项目发布与申请、AI 学习助手与校园知识库、学生组队协作、学习资源共享与个人成长画像等功能，并通过多模型调度与多智能体协作，为学生从了解导师到参与项目提供一条可追踪的完整路径。AI 生成的建议仅作辅助参考，不代表教师正式意见或课程成绩。</p>
         </div>
 
         <div class="section fade-in">
@@ -52,9 +51,9 @@
           <el-row :gutter="20">
             <el-col :span="12">
               <div class="contact-info">
-                <p><el-icon><Location /></el-icon> 地址：湖北省武汉市武汉大学计算机学院</p>
+                <p><el-icon><Location /></el-icon> 地址：河南省信阳市 · 信阳学院</p>
                 <p><el-icon><Phone /></el-icon> 电话：暂无</p>
-                <p><el-icon><Message /></el-icon> 邮箱：mentorguide@whu.edu.cn</p>
+                <p><el-icon><Message /></el-icon> 邮箱：campusbridge@xyu.edu.cn</p>
               </div>
             </el-col>
             <el-col :span="12">
