@@ -1,0 +1,50 @@
+spring.application.name=WHUCS_MentorGuide
+
+ai.config.deepseek.apiKey=<your-api-key>
+ai.config.deepseek.baseUrl=https://api.deepseek.com/v1
+
+# Kimi API配置
+ai.config.kimi.apiKey=<your-key>
+ai.config.kimi.baseUrl=https://api.moonshot.cn/v1
+
+ai.systemPrompt=DaMi is a chatbot that helps you find the best mentor for you.
+
+server.port=9090
+server.servlet.context-path=/api
+
+spring.thymeleaf.prefix=classpath:/templates/
+spring.thymeleaf.suffix=.html
+
+# MySQL
+#spring.datasource.url=jdbc:mysql://localhost:3306/<your-database-name>
+#spring.datasource.username=root
+#spring.datasource.password=<your-password>
+#spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+# CloudMySQL
+spring.datasource.url=jdbc:mysql://sh-cdb-34vpgvxo.sql.tencentcdb.com:25035/teacher_info
+spring.datasource.username=root
+spring.datasource.password=<your-password>
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+#spring.datasource.url=jdbc:mysql://localhost:3306/springbootvue
+#spring.datasource.username=root
+#spring.datasource.password="??????????"
+#spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+# JPA
+#spring.jpa.show-sql=true
+##?????
+#spring.jpa.hibernate.ddl-auto=update
+#spring.jpa.database-platform=org.hibernate.dialect.MySQL8Dialect
+#spring.jpa.properties.hibernate.optimistic.lock=false
+
+# ????
+logging.level.org.hibernate.SQL=DEBUG
+logging.level.org.hibernate.type.descriptor.sql=TRACE
+
+spring.jackson.serialization.write-dates-as-timestamps=false
+spring.jackson.date-format=yy-MM-dd
+
+mybatis.mapper-locations=classpath:mapper/*.xml
+mybatis.type-aliases-package=com.example.swagger3demo.entity

@@ -1,0 +1,21 @@
+# 依赖与编译产物（按作业要求提交前必须排除）
+node_modules/
+target/
+dist/
+.idea/
+*.iml
+.npmcache/
+.npmcache2/
+
+# 本地 MySQL 数据目录与日志
+mysql-data/
+backend.log
+frontend.log
+
+# 原始开源仓库 Git 历史备份（保留在本地，不纳入新仓库）
+.git_original_backup/
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+*.log
