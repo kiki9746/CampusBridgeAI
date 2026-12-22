@@ -85,6 +85,7 @@ export default {
     }
   },
   created() {
+    if (this.$route.query.keyword) this.query.keyword = this.$route.query.keyword
     this.load(1)
   },
   methods: {

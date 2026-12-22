@@ -1,8 +1,5 @@
 <template>
   <div class="layout-container">
-    <!-- 动态背景 -->
-    <div class="background-animation"></div>
-
     <el-container>
       <!-- 顶部导航栏 -->
       <el-header>
@@ -81,37 +78,34 @@
       
       <!-- 底部栏 -->
       <el-footer>
-        <div class="footer-container glassmorphism">
+        <div class="footer-container">
           <div class="footer-links">
             <div class="footer-section">
-              <h4>关于我们</h4>
+              <h4>平台导航</h4>
               <ul>
-                <li><a href="#">项目简介</a></li>
-                <li><a href="#">联系我们</a></li>
-                <li><a href="#">使用条款</a></li>
-                <li><a href="#">隐私政策</a></li>
+                <li><router-link to="/">工作台</router-link></li>
+                <li><router-link to="/teachers">导师列表</router-link></li>
+                <li><router-link to="/projects">项目广场</router-link></li>
               </ul>
             </div>
             <div class="footer-section">
-              <h4>快速导航</h4>
+              <h4>学生服务</h4>
               <ul>
-                <li><a href="#">首页</a></li>
-                <li><a href="#">教师列表</a></li>
-                <li><a href="#">课程列表</a></li>
-                <li><a href="#">排行榜</a></li>
+                <li><router-link to="/applications">我的申请</router-link></li>
+                <li><router-link to="/research">科研方向</router-link></li>
+                <li><router-link to="/forum">论坛交流</router-link></li>
               </ul>
             </div>
             <div class="footer-section">
-              <h4>帮助中心</h4>
-              <ul>
-                <li><a href="#">常见问题</a></li>
-                <li><a href="#">评价指南</a></li>
-                <li><a href="#">提交反馈</a></li>
-              </ul>
+              <h4>平台说明</h4>
+              <p style="margin:0;font-size:13px;line-height:1.8;color:#909399;">
+                本平台用于课程作业演示，数据均为教学模拟数据。<br>
+                AI 生成的建议仅供参考，不构成正式学术意见。
+              </p>
             </div>
           </div>
           <div class="copyright">
-            <p>&copy; ChooseYourMentorSETeam 版权所有</p>
+            <p>&copy; 智学桥 CampusBridge · 信阳学院</p>
           </div>
         </div>
       </el-footer>
@@ -208,32 +202,6 @@ export default {
 </script>
 
 <style scoped>
-/* 动态背景 */
-.background-animation {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: #fafafa;
-  z-index: -1;
-}
-
-.background-animation::before {
-  content: '';
-  position: absolute;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle, rgba(0,0,0,0.03) 1px, transparent 1px);
-  background-size: 50px 50px;
-  animation: backgroundMove 30s linear infinite;
-}
-
-@keyframes backgroundMove {
-  0% { transform: translate(0, 0); }
-  100% { transform: translate(-50%, -50%); }
-}
-
 .layout-container {
   min-height: 100vh;
   position: relative;
@@ -341,7 +309,6 @@ export default {
 
 .gradient-button:hover {
   background: #000;
-  transform: translateY(-2px);
 }
 
 .user-dropdown {
