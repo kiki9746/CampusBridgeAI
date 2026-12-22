@@ -1,16 +1,28 @@
 <template>
-  <AppLayout>
-    <router-view></router-view>
-  </AppLayout>
+  <component :is="layoutComponent">
+    <router-view v-slot="{ Component }">
+      <transition name="cb-fade" mode="out-in">
+        <component :is="Component" />
+      </transition>
+    </router-view>
+  </component>
 </template>
 
 <script>
-import AppLayout from './components/Layout.vue'
+import LegacyLayout from './components/Layout.vue'
+import WorkspaceLayout from './layouts/WorkspaceLayout.vue'
 
 export default {
   name: 'App',
   components: {
-    AppLayout
+    LegacyLayout,
+    WorkspaceLayout
+  },
+  computed: {
+    layoutComponent() {
+      const layout = this.$route.meta && this.$route.meta.layout
+      return layout === 'workspace' ? 'WorkspaceLayout' : 'LegacyLayout'
+    }
   }
 }
 </script>
@@ -21,11 +33,11 @@ export default {
   padding: 0;
   box-sizing: border-box;
 }
-
 body {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
+  font-family: var(--cb-font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #f5f7fa;
+  background-color: var(--cb-bg);
+  color: var(--cb-text);
 }
 </style>

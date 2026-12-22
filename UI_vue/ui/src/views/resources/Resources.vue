@@ -50,7 +50,10 @@ export default {
       categories: ['课程笔记','课程课件','竞赛经验','科研入门','项目代码','论文资料','升学经验','其他'],
       form: { title: '', description: '', category: '课程笔记', suitableMajor: '', tags: '' } }
   },
-  created() { this.load() },
+  created() {
+    if (this.$route.query.keyword) this.keyword = String(this.$route.query.keyword)
+    this.load()
+  },
   methods: {
     load() {
       this.loading = true

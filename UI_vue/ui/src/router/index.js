@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Home from '../views/Home.vue'
+import StudentHome from '../views/student/StudentHome.vue'
 import Teachers from '../views/Teachers.vue'
 import TeacherDetail from '../views/TeacherDetail.vue'
 import ResearchDirection from '../views/ResearchDirection.vue'
@@ -21,9 +21,11 @@ const routes = [
   {
     path: '/',
     name: 'Home',
-    component: Home,
+    component: StudentHome,
     meta: {
-      title: '首页'
+      title: '首页',
+      layout: 'workspace',
+      allowedRoles: ['STUDENT', 'GUEST']
     }
   },
   {
@@ -255,6 +257,22 @@ router.beforeEach(async (to, from, next) => {
       if (!user || !to.meta.allowedRoles.includes(user.username)) {
         ElMessage.error('您没有权限访问此页面')
         next(from.path || '/')
+        return
+      }
+    }
+  }
+
+  // 首页：学生与访客使用新工作台；教师/管理员先回到各自现有工作入口（后续阶段迁移到新壳层）
+  if (to.path === '/') {
+    const isLoggedIn = await store.dispatch('checkLogin')
+    if (isLoggedIn && store.state.user) {
+      const role = store.state.user.role
+      if (role === 'TEACHER') {
+        next('/applications/review')
+        return
+      }
+      if (role === 'ADMIN') {
+        next('/admin')
         return
       }
     }

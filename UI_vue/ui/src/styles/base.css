@@ -1,0 +1,291 @@
+/* CampusBridge AI 基础样式：Element Plus 主题覆盖 + 全站通用类 */
+:root {
+  /* Element Plus 主题变量（与 tokens.css 保持一致） */
+  --el-color-primary: #2563eb;
+  --el-color-primary-light-3: #5b8def;
+  --el-color-primary-light-5: #93b8f5;
+  --el-color-primary-light-7: #bfd4fa;
+  --el-color-primary-light-8: #dbe6fc;
+  --el-color-primary-light-9: #eff6ff;
+  --el-color-primary-dark-2: #1d4ed8;
+  --el-color-success: #16a34a;
+  --el-color-warning: #d97706;
+  --el-color-danger: #dc2626;
+  --el-color-error: #dc2626;
+  --el-text-color-primary: #172033;
+  --el-text-color-regular: #344054;
+  --el-text-color-secondary: #667085;
+  --el-text-color-placeholder: #98a2b3;
+  --el-border-color: #e5eaf2;
+  --el-border-color-light: #eef2f8;
+  --el-border-color-lighter: #f2f5fa;
+  --el-border-color-extra-light: #f6f8fc;
+  --el-fill-color-blank: #ffffff;
+  --el-bg-color: #ffffff;
+  --el-bg-color-page: #f5f7fb;
+  --el-border-radius-base: 8px;
+  --el-border-radius-small: 6px;
+  --el-font-family: var(--cb-font);
+  --el-box-shadow-light: 0 8px 24px rgba(16, 24, 40, 0.08);
+}
+
+html,
+body {
+  font-family: var(--cb-font);
+  color: var(--cb-text);
+  background: var(--cb-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+a {
+  color: var(--cb-primary);
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.16);
+}
+
+/* 细滚动条（仅在支持的浏览器生效） */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #d5dce8;
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #b8c2d3;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ============ 通用布局类 ============ */
+.cb-page {
+  width: 100%;
+  max-width: var(--cb-content-max);
+  margin: 0 auto;
+}
+
+.cb-card {
+  background: var(--cb-surface);
+  border: 1px solid var(--cb-border);
+  border-radius: var(--cb-radius);
+  box-shadow: var(--cb-shadow-xs);
+}
+
+.cb-muted {
+  color: var(--cb-text-2);
+}
+
+.cb-subtle {
+  color: var(--cb-text-3);
+}
+
+/* ============ 按钮（原生增强，配合 Element Plus 使用） ============ */
+.cb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--cb-radius-sm);
+  border: 1px solid var(--cb-border-strong);
+  background: var(--cb-surface);
+  color: var(--cb-text);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  white-space: nowrap;
+  user-select: none;
+}
+.cb-btn:hover {
+  border-color: #b9c4d6;
+  background: var(--cb-surface-muted);
+}
+.cb-btn:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 1px;
+}
+.cb-btn:active {
+  transform: translateY(0.5px);
+}
+.cb-btn:disabled,
+.cb-btn.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.cb-btn--primary {
+  background: var(--cb-primary);
+  border-color: var(--cb-primary);
+  color: #fff;
+}
+.cb-btn--primary:hover {
+  background: var(--cb-primary-hover);
+  border-color: var(--cb-primary-hover);
+}
+
+.cb-btn--soft {
+  background: var(--cb-primary-soft);
+  border-color: transparent;
+  color: var(--cb-primary);
+}
+.cb-btn--soft:hover {
+  background: var(--cb-primary-soft-2);
+}
+
+.cb-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--cb-text-2);
+}
+.cb-btn--ghost:hover {
+  background: var(--cb-surface-muted);
+  color: var(--cb-text);
+  border-color: transparent;
+}
+
+.cb-btn--sm {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  border-radius: 7px;
+}
+
+.cb-btn--lg {
+  height: 42px;
+  padding: 0 20px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+
+/* 图标按钮 */
+.cb-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--cb-text-2);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  position: relative;
+}
+.cb-icon-btn:hover {
+  background: var(--cb-surface-muted);
+  color: var(--cb-text);
+}
+
+/* ============ 标签 / chip ============ */
+.cb-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 6px;
+  background: var(--cb-surface-muted);
+  border: 1px solid var(--cb-border);
+  color: var(--cb-text-2);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.cb-chip--primary {
+  background: var(--cb-primary-soft);
+  border-color: transparent;
+  color: var(--cb-primary);
+}
+
+/* ============ 骨架屏 ============ */
+.cb-skeleton {
+  background: linear-gradient(90deg, #eef2f7 25%, #f6f8fc 37%, #eef2f7 63%);
+  background-size: 400% 100%;
+  animation: cb-skeleton-loading 1.4s ease infinite;
+  border-radius: 6px;
+}
+@keyframes cb-skeleton-loading {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* 页面级过渡 */
+.cb-fade-enter-active,
+.cb-fade-leave-active {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.cb-fade-enter-from {
+  opacity: 0;
+  transform: translateY(4px);
+}
+.cb-fade-leave-to {
+  opacity: 0;
+}
+
+/* 通用区间标题 */
+.cb-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.cb-section-head__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cb-text);
+  letter-spacing: -0.01em;
+}
+.cb-section-head__desc {
+  font-size: 12.5px;
+  color: var(--cb-text-3);
+  font-weight: 400;
+}
+.cb-section-head__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12.5px;
+  color: var(--cb-text-2);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+.cb-section-head__more:hover {
+  color: var(--cb-primary);
+  background: var(--cb-primary-soft);
+}
+
+/* Element Plus 局部统一 */
+.el-button {
+  font-weight: 500;
+}
+.el-dropdown-menu__item {
+  font-size: 13px;
+}
+.el-popper.is-light {
+  border-color: var(--cb-border);
+}
