@@ -179,6 +179,46 @@ const routes = [
     meta: { title: '申请审核', requiresAuth: true }
   },
   {
+    path: '/ai/agents',
+    name: 'AgentHub',
+    component: () => import('@/views/ai/AgentHub.vue'),
+    meta: { title: 'AI 中枢', requiresAuth: true }
+  },
+  {
+    path: '/learning/knowledge',
+    name: 'Knowledge',
+    component: () => import('@/views/learning/Knowledge.vue'),
+    meta: { title: '校园知识库', requiresAuth: true }
+  },
+  {
+    path: '/teams',
+    name: 'MyTeams',
+    component: () => import('@/views/teams/MyTeams.vue'),
+    meta: { title: '我的团队', requiresAuth: true }
+  },
+  {
+    path: '/growth',
+    name: 'Growth',
+    component: () => import('@/views/growth/Growth.vue'),
+    meta: { title: '成长画像', requiresAuth: true }
+  },
+  {
+    path: '/resources',
+    name: 'Resources',
+    component: () => import('@/views/resources/Resources.vue'),
+    meta: { title: '学习资源', requiresAuth: true }
+  },
+  {
+    path: '/admin',
+    name: 'Admin',
+    component: () => import('@/views/admin/Admin.vue'),
+    meta: {
+      title: '管理后台',
+      requiresAuth: true,
+      allowedRoles: ['admin', 'ghy']
+    }
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'NotFound',
     component: NotFound,

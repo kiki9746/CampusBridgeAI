@@ -22,17 +22,24 @@
               <el-menu-item index="/projects">项目广场</el-menu-item>
               <el-menu-item v-if="isTeacher" index="/applications/review">申请审核</el-menu-item>
               <el-menu-item v-if="isLoggedIn" index="/applications">我的申请</el-menu-item>
-              <el-menu-item index="/research">科研方向</el-menu-item>
-              <el-menu-item index="/forum">论坛</el-menu-item>
-              <el-menu-item index="/dataview">可视化</el-menu-item>
-              <el-menu-item index="/personimage">个人画像</el-menu-item>
-              <el-menu-item
-                v-if="hasNewsManagementPermission" 
-                index="/news_management"
-              >
-                新闻管理
-              </el-menu-item>
-              <el-menu-item @click="handleAIRecommend">智能推荐</el-menu-item>
+              <el-sub-menu index="ai-group">
+                <template #title>AI 与学习</template>
+                <el-menu-item index="/ai/agents">AI 中枢</el-menu-item>
+                <el-menu-item index="/learning/knowledge">校园知识库</el-menu-item>
+                <el-menu-item index="/resources">学习资源</el-menu-item>
+                <el-menu-item @click="handleAIRecommend">智能推荐</el-menu-item>
+              </el-sub-menu>
+              <el-sub-menu index="collab-group">
+                <template #title>协作与成长</template>
+                <el-menu-item index="/teams">我的团队</el-menu-item>
+                <el-menu-item index="/growth">成长画像</el-menu-item>
+                <el-menu-item index="/research">科研方向</el-menu-item>
+                <el-menu-item index="/forum">论坛</el-menu-item>
+                <el-menu-item index="/dataview">可视化</el-menu-item>
+                <el-menu-item index="/personimage">个人画像</el-menu-item>
+              </el-sub-menu>
+              <el-menu-item v-if="hasNewsManagementPermission" index="/news_management">新闻管理</el-menu-item>
+              <el-menu-item v-if="isAdmin" index="/admin">管理后台</el-menu-item>
               <el-menu-item index="/about">关于我们</el-menu-item>
             </el-menu>
           </div>
@@ -149,9 +156,15 @@ export default {
       return !!user && (user.role === 'TEACHER' || user.role === 'ADMIN')
     })
 
+    const isAdmin = computed(() => {
+      const user = store.state.user
+      return !!user && (user.role === 'ADMIN' || user.username === 'admin' || user.username === 'ghy')
+    })
+
     return {
       hasNewsManagementPermission,
-      isTeacher
+      isTeacher,
+      isAdmin
     }
   },
   computed: {
