@@ -166,7 +166,12 @@ export default {
         if (this.$route.path !== '/login') this.$router.push('/login')
         return
       }
-      const map = { profile: '/profile', growth: '/growth', applications: '/applications' }
+      const role = (this.user && this.user.role || '').toUpperCase()
+      const map = role === 'TEACHER'
+        ? { profile: '/teacher/profile', growth: '/teacher/dashboard', applications: '/teacher/applications' }
+        : role === 'ADMIN'
+          ? { profile: '/admin/settings', growth: '/admin/dashboard', applications: '/admin/projects' }
+          : { profile: '/profile', growth: '/growth', applications: '/applications' }
       if (map[command]) this.$router.push(map[command])
     }
   }

@@ -15,18 +15,7 @@
         <p v-if="section.group" class="nav-section__title">{{ section.group }}</p>
         <template v-for="item in section.items" :key="item.label">
           <button
-            v-if="item.disabled"
-            type="button"
-            class="nav-item is-disabled"
-            disabled
-            :title="item.label + '（后续阶段上线）'"
-          >
-            <AppIcon :name="item.icon" :size="18" />
-            <span class="nav-item__label">{{ item.label }}</span>
-            <span class="nav-item__soon">即将上线</span>
-          </button>
-          <button
-            v-else-if="item.action === 'notifications'"
+            v-if="item.action === 'notifications'"
             type="button"
             class="nav-item"
             @click="$emit('open-notifications')"
@@ -76,7 +65,7 @@ const STUDENT_NAV = [
   {
     group: '智能匹配',
     items: [
-      { label: 'AI 导师匹配', icon: 'sparkles', to: '/AIRecommend' },
+      { label: 'AI 导师匹配', icon: 'sparkles', to: '/ai/teacher-match' },
       { label: '导师库', icon: 'graduation-cap', to: '/teachers' },
       { label: '科研项目广场', icon: 'compass', to: '/projects' },
       { label: '找队友', icon: 'users', to: '/teams' }
@@ -85,9 +74,10 @@ const STUDENT_NAV = [
   {
     group: 'AI 学习',
     items: [
-      { label: 'AI 学习助手', icon: 'message-square', to: '/ai/agents' },
-      { label: '学习计划', icon: 'calendar', disabled: true },
-      { label: '学习资料库', icon: 'book-open', to: '/learning/knowledge' }
+      { label: 'AI 学习助手', icon: 'message-square', to: '/learning/assistant' },
+      { label: '学习计划', icon: 'calendar', to: '/learning/plans' },
+      { label: '学习资料库', icon: 'book-open', to: '/learning/resources' },
+      { label: '校园知识库', icon: 'database', to: '/learning/knowledge' }
     ]
   },
   {
@@ -102,7 +92,7 @@ const STUDENT_NAV = [
     group: '个人中心',
     items: [
       { label: '成长画像', icon: 'trending-up', to: '/growth' },
-      { label: '我的收藏', icon: 'bookmark', disabled: true },
+      { label: '我的收藏', icon: 'bookmark', to: '/favorites' },
       { label: '我的申请', icon: 'file-text', to: '/applications' },
       { label: '消息通知', icon: 'bell', action: 'notifications' },
       { label: '个人资料', icon: 'user', to: '/profile' }
@@ -114,31 +104,31 @@ const TEACHER_NAV = [
   {
     group: '',
     items: [
-      { label: '教师首页', icon: 'layout-dashboard', to: '/', exact: true }
+      { label: '教师工作台', icon: 'layout-dashboard', to: '/teacher/dashboard' }
     ]
   },
   {
     group: '科研管理',
     items: [
-      { label: '我的科研项目', icon: 'folder-open', to: '/projects' },
-      { label: '发布项目', icon: 'plus', to: '/projects/create' },
-      { label: '项目申请审核', icon: 'clipboard-list', to: '/applications/review' },
-      { label: '我的团队', icon: 'users', to: '/teams' }
+      { label: '我的科研项目', icon: 'folder-open', to: '/teacher/projects' },
+      { label: '发布项目', icon: 'plus', to: '/teacher/projects' },
+      { label: '项目申请审核', icon: 'clipboard-list', to: '/teacher/applications' },
+      { label: '团队管理', icon: 'users', to: '/teacher/teams' }
     ]
   },
   {
-    group: 'AI 与资源',
+    group: '学生管理',
     items: [
-      { label: 'AI 中枢', icon: 'sparkles', to: '/ai/agents' },
-      { label: '校园知识库', icon: 'book-open', to: '/learning/knowledge' },
-      { label: '学习资源', icon: 'folder-open', to: '/resources' }
+      { label: '学生资料', icon: 'user', to: '/teacher/students' },
+      { label: '学生匹配', icon: 'target', to: '/teacher/students' },
+      { label: '导师库', icon: 'graduation-cap', to: '/teachers' }
     ]
   },
   {
     group: '个人中心',
     items: [
-      { label: '消息通知', icon: 'bell', action: 'notifications' },
-      { label: '个人资料', icon: 'user', to: '/profile' }
+      { label: '教师资料', icon: 'user', to: '/teacher/profile' },
+      { label: '消息通知', icon: 'bell', action: 'notifications' }
     ]
   }
 ]
@@ -147,30 +137,40 @@ const ADMIN_NAV = [
   {
     group: '',
     items: [
-      { label: '管理仪表盘', icon: 'layout-dashboard', to: '/admin' }
+      { label: '管理仪表盘', icon: 'layout-dashboard', to: '/admin/dashboard' }
+    ]
+  },
+  {
+    group: '用户管理',
+    items: [
+      { label: '用户列表', icon: 'users', to: '/admin/users' },
+      { label: '教师身份审核', icon: 'shield', to: '/admin/teacher-audit' }
     ]
   },
   {
     group: '业务管理',
     items: [
-      { label: '导师管理', icon: 'graduation-cap', to: '/teachers' },
-      { label: '科研项目', icon: 'folder-open', to: '/projects' },
-      { label: '资源内容', icon: 'book-open', to: '/resources' },
-      { label: '学术论坛', icon: 'message-square', to: '/forum' }
+      { label: '导师管理', icon: 'graduation-cap', to: '/admin/teachers' },
+      { label: '科研项目管理', icon: 'folder-open', to: '/admin/projects' },
+      { label: '项目申请管理', icon: 'file-text', to: '/admin/projects' },
+      { label: '资源内容管理', icon: 'book-open', to: '/admin/resources' },
+      { label: '论坛内容管理', icon: 'message-square', to: '/forum' }
     ]
   },
   {
     group: 'AI 管理',
     items: [
-      { label: 'AI 中枢', icon: 'sparkles', to: '/ai/agents' },
-      { label: '知识库', icon: 'database', to: '/learning/knowledge' }
+      { label: 'AI 模型管理', icon: 'zap', to: '/admin/models' },
+      { label: 'Agent 管理', icon: 'sparkles', to: '/admin/agents' },
+      { label: '知识库管理', icon: 'database', to: '/admin/knowledge' },
+      { label: 'AI 调用记录', icon: 'activity', to: '/admin/ai-logs' }
     ]
   },
   {
-    group: '个人中心',
+    group: '系统管理',
     items: [
-      { label: '消息通知', icon: 'bell', action: 'notifications' },
-      { label: '个人资料', icon: 'user', to: '/profile' }
+      { label: '系统配置', icon: 'settings', to: '/admin/settings' },
+      { label: '消息通知', icon: 'bell', action: 'notifications' }
     ]
   }
 ]
@@ -195,6 +195,7 @@ export default {
     isActive(item) {
       const path = this.$route.path
       if (item.exact) return path === item.to
+      if (item.to === '/') return path === '/'
       return path === item.to || path.startsWith(item.to + '/')
     }
   }
@@ -215,8 +216,6 @@ export default {
   z-index: 60;
   transition: transform 0.22s ease;
 }
-
-/* 品牌区 */
 .sidebar__brand {
   height: var(--cb-header-h);
   display: flex;
@@ -238,11 +237,7 @@ export default {
   color: #fff;
   flex-shrink: 0;
 }
-.sidebar__brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-}
+.sidebar__brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .sidebar__brand-text strong {
   font-size: 15.5px;
   font-weight: 700;
@@ -255,16 +250,8 @@ export default {
   letter-spacing: 0.04em;
   margin-top: 2px;
 }
-
-/* 导航 */
-.sidebar__nav {
-  flex: 1;
-  overflow-y: auto;
-  padding: 10px 12px 12px;
-}
-.nav-section + .nav-section {
-  margin-top: 14px;
-}
+.sidebar__nav { flex: 1; overflow-y: auto; padding: 10px 12px 12px; }
+.nav-section + .nav-section { margin-top: 14px; }
 .nav-section__title {
   margin: 0 0 4px;
   padding: 0 10px;
@@ -295,15 +282,8 @@ export default {
   text-align: left;
   position: relative;
 }
-.nav-item:hover {
-  background: var(--cb-surface-muted);
-  color: var(--cb-text);
-}
-.nav-item.is-active {
-  background: var(--cb-primary-soft);
-  color: var(--cb-primary);
-  font-weight: 600;
-}
+.nav-item:hover { background: var(--cb-surface-muted); color: var(--cb-text); }
+.nav-item.is-active { background: var(--cb-primary-soft); color: var(--cb-primary); font-weight: 600; }
 .nav-item.is-active::before {
   content: '';
   position: absolute;
@@ -314,29 +294,7 @@ export default {
   border-radius: 2px;
   background: var(--cb-primary);
 }
-.nav-item.is-disabled {
-  color: var(--cb-text-3);
-  cursor: default;
-}
-.nav-item.is-disabled:hover {
-  background: transparent;
-  color: var(--cb-text-3);
-}
-.nav-item__label {
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.nav-item__soon {
-  font-size: 10.5px;
-  color: var(--cb-text-3);
-  background: var(--cb-surface-muted);
-  border: 1px solid var(--cb-border);
-  border-radius: 5px;
-  padding: 1px 5px;
-  line-height: 1.4;
-}
+.nav-item__label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nav-item__badge {
   min-width: 18px;
   height: 18px;
@@ -350,8 +308,6 @@ export default {
   align-items: center;
   justify-content: center;
 }
-
-/* 底部 AI 入口 */
 .sidebar__foot {
   padding: 10px 12px 14px;
   border-top: 1px solid var(--cb-border);
@@ -371,10 +327,7 @@ export default {
   font-family: inherit;
   transition: border-color 0.18s ease, background 0.18s ease;
 }
-.ai-entry:hover {
-  border-color: #b7cffb;
-  background: #e8f0ff;
-}
+.ai-entry:hover { border-color: #b7cffb; background: #e8f0ff; }
 .ai-entry__icon {
   display: inline-flex;
   align-items: center;
@@ -386,41 +339,13 @@ export default {
   color: #fff;
   flex-shrink: 0;
 }
-.ai-entry__text {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  line-height: 1.25;
-  min-width: 0;
-}
-.ai-entry__text strong {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--cb-deep);
-}
-.ai-entry__text small {
-  font-size: 11px;
-  color: #5b7bb5;
-  margin-top: 2px;
-}
-.ai-entry__arrow {
-  color: var(--cb-primary);
-  flex-shrink: 0;
-}
-.sidebar__meta {
-  margin: 9px 2px 0;
-  font-size: 10.5px;
-  color: var(--cb-text-3);
-  line-height: 1.5;
-}
-
+.ai-entry__text { flex: 1; display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.ai-entry__text strong { font-size: 12.5px; font-weight: 600; color: var(--cb-deep); }
+.ai-entry__text small { font-size: 11px; color: #5b7bb5; margin-top: 2px; }
+.ai-entry__arrow { color: var(--cb-primary); flex-shrink: 0; }
+.sidebar__meta { margin: 9px 2px 0; font-size: 10.5px; color: var(--cb-text-3); line-height: 1.5; }
 @media (max-width: 1024px) {
-  .sidebar {
-    transform: translateX(-100%);
-    box-shadow: var(--cb-shadow-pop);
-  }
-  .sidebar.is-open {
-    transform: translateX(0);
-  }
+  .sidebar { transform: translateX(-100%); box-shadow: var(--cb-shadow-pop); }
+  .sidebar.is-open { transform: translateX(0); }
 }
 </style>

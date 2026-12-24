@@ -9,30 +9,22 @@
 </template>
 
 <script>
-import LegacyLayout from './components/Layout.vue'
 import WorkspaceLayout from './layouts/WorkspaceLayout.vue'
 
 export default {
   name: 'App',
-  components: {
-    LegacyLayout,
-    WorkspaceLayout
-  },
+  components: { WorkspaceLayout },
   computed: {
     layoutComponent() {
       const layout = this.$route.meta && this.$route.meta.layout
-      return layout === 'workspace' ? 'WorkspaceLayout' : 'LegacyLayout'
+      return layout === 'blank' ? 'div' : 'WorkspaceLayout'
     }
   }
 }
 </script>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 body {
   font-family: var(--cb-font);
   -webkit-font-smoothing: antialiased;
