@@ -10,6 +10,7 @@ import com.example.whucs_mentorguide.ai.gateway.LlmResponse;
 import com.example.whucs_mentorguide.common.AuthContext;
 import com.example.whucs_mentorguide.common.Result;
 import com.example.whucs_mentorguide.dto.AiChatDTO;
+import com.example.whucs_mentorguide.entity.AiAgentConfig;
 import com.example.whucs_mentorguide.entity.AiCallLog;
 import com.example.whucs_mentorguide.entity.AiConversation;
 import com.example.whucs_mentorguide.entity.AiMessage;
@@ -20,6 +21,7 @@ import com.example.whucs_mentorguide.mapper.AiCallLogMapper;
 import com.example.whucs_mentorguide.mapper.AiConversationMapper;
 import com.example.whucs_mentorguide.mapper.AiMessageMapper;
 import com.example.whucs_mentorguide.mapper.AiModelConfigMapper;
+import com.example.whucs_mentorguide.service.AgentStatsService;
 import jakarta.annotation.Resource;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
@@ -44,8 +46,9 @@ public class AiHubController {
     @Resource private AiMessageMapper messageMapper;
     @Resource private AiCallLogMapper callLogMapper;
     @Resource private AiModelConfigMapper modelConfigMapper;
+    @Resource private AgentStatsService agentStats;
 
-    /** Agent 清单及其真实工具声明 */
+    /** Agent 清单及其真实工具声明，合并启停状态与真实调用统计 */
     @GetMapping("/agents")
     public Result<?> listAgents() {
         List<Map<String, Object>> out = new ArrayList<>();
@@ -55,6 +58,10 @@ public class AiHubController {
             m.put("displayName", a.getDisplayName());
             m.put("description", a.getDescription());
             m.put("tools", a.getTools());
+            AiAgentConfig stat = agentStats.get(a.getName());
+            m.put("enabled", stat == null ? 1 : (stat.getEnabled() == null ? 1 : stat.getEnabled()));
+            m.put("callCount", stat == null || stat.getCallCount() == null ? 0L : stat.getCallCount());
+            m.put("lastCalledAt", stat == null ? null : stat.getLastCalledAt());
             out.add(m);
         }
         return Result.success(out);
@@ -64,9 +71,14 @@ public class AiHubController {
     public Result<?> run(@PathVariable String name, @RequestBody AgentRequest req,
                          @RequestHeader(value = "Authorization", required = false) String auth) {
         User user = authContext.requireUser(auth);
+        agentStats.requireEnabled(name);
         fill(req, user);
         for (Agent a : agents) {
-            if (a.getName().equals(name)) return Result.success(a.execute(req));
+            if (a.getName().equals(name)) {
+                AgentResult result = a.execute(req);
+                agentStats.recordCall(name);
+                return Result.success(result);
+            }
         }
         throw new BusinessException("404", "未找到该 Agent：" + name);
     }
@@ -76,8 +88,15 @@ public class AiHubController {
     public Result<?> coordinate(@RequestBody AgentRequest req,
                                 @RequestHeader(value = "Authorization", required = false) String auth) {
         User user = authContext.requireUser(auth);
+        agentStats.requireEnabled("coordinator");
         fill(req, user);
-        return Result.success(coordinatorAgent.dispatch(req));
+        CoordinatorAgent.CoordinatorResult result = coordinatorAgent.dispatch(req);
+        agentStats.recordCall("coordinator");
+        // 总控分发的专业 Agent 也计入各自真实调用次数
+        if (result.getDispatchedAgents() != null) {
+            for (String name : result.getDispatchedAgents()) agentStats.recordCall(name);
+        }
+        return Result.success(result);
     }
 
     /** 普通对话（走统一 Gateway，记录会话与消息） */

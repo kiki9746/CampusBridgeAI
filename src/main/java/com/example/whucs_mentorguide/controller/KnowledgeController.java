@@ -31,4 +31,11 @@ public class KnowledgeController {
     public Result<?> ask(@RequestBody Map<String, String> body) {
         return knowledgeService.ask(body.get("question"));
     }
+
+    /** 管理员删除知识库文档及其全部分块 */
+    @DeleteMapping("/documents/{id}")
+    public Result<?> delete(@PathVariable Long id,
+                            @RequestHeader(value = "Authorization", required = false) String auth) {
+        return knowledgeService.delete(id, auth);
+    }
 }

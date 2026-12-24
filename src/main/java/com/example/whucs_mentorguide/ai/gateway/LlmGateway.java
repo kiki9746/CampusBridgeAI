@@ -108,6 +108,43 @@ public class LlmGateway {
         return out;
     }
 
+    /** 测试指定模型配置是否可用：走真实 provider 调用，返回延迟与是否降级；不返回任何密钥 */
+    public Map<String, Object> testModel(Long configId) {
+        Map<String, Object> out = new LinkedHashMap<>();
+        AiModelConfig cfg = modelConfigMapper.selectById(configId);
+        if (cfg == null) {
+            out.put("success", false);
+            out.put("message", "模型配置不存在");
+            return out;
+        }
+        out.put("provider", cfg.getProvider());
+        out.put("modelName", cfg.getModelName());
+        LlmProvider p = providers.get(cfg.getProvider());
+        if (p == null || !p.isAvailable()) {
+            out.put("success", false);
+            out.put("message", "该提供方未配置可用密钥（请检查环境变量 " +
+                    (cfg.getApiKeyRef() == null ? "对应 API Key" : cfg.getApiKeyRef()) + "）");
+            return out;
+        }
+        long start = System.currentTimeMillis();
+        try {
+            String content = p.chat("请只回复 OK 两个字，用于测试连接。",
+                    "请用最小成本回复 OK。", 32, 15);
+            long cost = System.currentTimeMillis() - start;
+            out.put("success", true);
+            out.put("message", "连接正常");
+            out.put("latencyMs", cost);
+            out.put("preview", content == null ? "" : (content.length() > 80 ? content.substring(0, 80) : content));
+            writeLog("MODEL_TEST", p, true, false, cost, "连接测试", "连接测试", content, null, "admin");
+        } catch (Exception e) {
+            out.put("success", false);
+            out.put("message", "调用失败：" + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()));
+            writeLog("MODEL_TEST", p, false, false, System.currentTimeMillis() - start,
+                    "连接测试", "连接测试", null, e.getMessage(), "admin");
+        }
+        return out;
+    }
+
     private void writeLog(String taskType, LlmProvider p, boolean success, boolean fallback,
                           long latency, String system, String user, String response,
                           String error, String operator) {

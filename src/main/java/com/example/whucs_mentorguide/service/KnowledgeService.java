@@ -9,4 +9,5 @@ public interface KnowledgeService {
     Result<?> upload(Map<String, Object> body, String authorization);
     Result<?> chunks(Long documentId);
     Result<?> ask(String question);
+    Result<?> delete(Long documentId, String authorization);
 }

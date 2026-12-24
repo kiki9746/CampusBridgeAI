@@ -36,4 +36,11 @@ public class ApplicationController {
                             @RequestHeader(value = "Authorization", required = false) String authorization) {
         return applicationService.review(id, dto, authorization);
     }
+
+    /** 学生撤回本人待审核的项目申请 */
+    @PostMapping("/applications/{id}/withdraw")
+    public Result<?> withdraw(@PathVariable Long id,
+                              @RequestHeader(value = "Authorization", required = false) String authorization) {
+        return applicationService.withdraw(id, authorization);
+    }
 }

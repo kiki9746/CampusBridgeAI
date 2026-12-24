@@ -1,5 +1,6 @@
 package com.example.whucs_mentorguide.controller;
 
+import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.example.whucs_mentorguide.ai.gateway.LlmGateway;
 import com.example.whucs_mentorguide.common.AuthContext;
@@ -18,6 +19,7 @@ import com.example.whucs_mentorguide.mapper.ResourceMapper;
 import com.example.whucs_mentorguide.mapper.StudentProfileMapper;
 import com.example.whucs_mentorguide.mapper.TeacherMapper;
 import com.example.whucs_mentorguide.mapper.UserMapper;
+import com.example.whucs_mentorguide.service.AgentStatsService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.LinkedHashMap;
@@ -40,6 +42,9 @@ public class AdminController {
     @jakarta.annotation.Resource private StudentProfileMapper profileMapper;
     @jakarta.annotation.Resource private KnowledgeDocumentMapper documentMapper;
     @jakarta.annotation.Resource private NotificationMapper notificationMapper;
+    @jakarta.annotation.Resource private AgentStatsService agentStats;
+    @jakarta.annotation.Resource private com.example.whucs_mentorguide.mapper.SystemSettingMapper settingMapper;
+    @jakarta.annotation.Resource private com.example.whucs_mentorguide.mapper.AiModelConfigMapper modelConfigMapper;
 
     @GetMapping("/stats")
     public Result<?> stats(@RequestHeader(value = "Authorization", required = false) String auth) {
@@ -173,4 +178,79 @@ public class AdminController {
         authContext.requireRole(auth, "ADMIN");
         return Result.success(gateway.status());
     }
+
+    // ==================== 阶段 3 新增：模型配置 / Agent 启停 / 系统配置 ====================
+
+    /** 新增模型配置：apiKeyRef 只保存环境变量名，绝不接收或存储明文密钥 */
+    @PostMapping("/ai/models")
+    public Result<?> addModel(@RequestBody Map<String, Object> body,
+                              @RequestHeader(value = "Authorization", required = false) String auth) {
+        authContext.requireRole(auth, "ADMIN");
+        String provider = str(body.get("provider"));
+        String modelName = str(body.get("modelName"));
+        if (provider.isBlank() || modelName.isBlank()) throw new BusinessException("400", "提供方与模型名称不能为空");
+        com.example.whucs_mentorguide.entity.AiModelConfig c = new com.example.whucs_mentorguide.entity.AiModelConfig();
+        c.setProvider(provider);
+        c.setModelName(modelName);
+        c.setDisplayName(StrUtil.blankToDefault(str(body.get("displayName")), modelName));
+        c.setBaseUrl(blankToNull(str(body.get("baseUrl"))));
+        c.setApiKeyRef(blankToNull(str(body.get("apiKeyRef"))));
+        c.setTaskTypes(blankToNull(str(body.get("taskTypes"))));
+        c.setEnabled(body.get("enabled") == null ? 1 : Integer.parseInt(String.valueOf(body.get("enabled"))));
+        c.setPriority(intVal(body.get("priority"), 50));
+        c.setMaxTokens(intVal(body.get("maxTokens"), 1024));
+        c.setTimeoutSeconds(intVal(body.get("timeoutSeconds"), 30));
+        c.setCreatedAt(java.time.LocalDateTime.now());
+        modelConfigMapper.insert(c);
+        return Result.success(c);
+    }
+
+    /** 测试模型连接：真实调用 provider，返回延迟与是否成功，不暴露密钥 */
+    @PostMapping("/ai/models/{id}/test")
+    public Result<?> testModel(@PathVariable Long id,
+                               @RequestHeader(value = "Authorization", required = false) String auth) {
+        authContext.requireRole(auth, "ADMIN");
+        return Result.success(gateway.testModel(id));
+    }
+
+    /** Agent 启停切换 */
+    @PutMapping("/agents/{name}/toggle")
+    public Result<?> toggleAgent(@PathVariable String name,
+                                 @RequestHeader(value = "Authorization", required = false) String auth) {
+        authContext.requireRole(auth, "ADMIN");
+        return agentStats.toggle(name);
+    }
+
+    /** Agent 清单（含启停与调用统计），管理员视角 */
+    @GetMapping("/agents")
+    public Result<?> agents(@RequestHeader(value = "Authorization", required = false) String auth) {
+        authContext.requireRole(auth, "ADMIN");
+        return Result.success(agentStats.list());
+    }
+
+    /** 系统配置：读取全部键值对 */
+    @GetMapping("/settings")
+    public Result<?> settings(@RequestHeader(value = "Authorization", required = false) String auth) {
+        authContext.requireRole(auth, "ADMIN");
+        return Result.success(settingMapper.selectList(null));
+    }
+
+    /** 系统配置：批量写入（upsert），只允许修改已登记的键，避免注入任意配置 */
+    @PutMapping("/settings")
+    public Result<?> saveSettings(@RequestBody Map<String, Object> body,
+                                  @RequestHeader(value = "Authorization", required = false) String auth) {
+        authContext.requireRole(auth, "ADMIN");
+        int updated = 0;
+        for (Map.Entry<String, Object> e : body.entrySet()) {
+            com.example.whucs_mentorguide.entity.SystemSetting s = settingMapper.selectById(e.getKey());
+            if (s == null) throw new BusinessException("404", "未登记的配置项：" + e.getKey());
+            s.setSettingValue(e.getValue() == null ? "" : String.valueOf(e.getValue()));
+            updated += settingMapper.updateById(s);
+        }
+        return Result.success(updated);
+    }
+
+    private String str(Object o) { return o == null ? "" : String.valueOf(o).trim(); }
+    private String blankToNull(String s) { return s == null || s.isBlank() ? null : s; }
+    private int intVal(Object o, int d) { try { return Integer.parseInt(String.valueOf(o)); } catch (Exception e) { return d; } }
 }

@@ -121,5 +121,18 @@ public class KnowledgeServiceImpl implements KnowledgeService {
         return Result.success(out);
     }
 
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public Result<?> delete(Long documentId, String authorization) {
+        authContext.requireRole(authorization, "ADMIN");
+        KnowledgeDocument doc = documentMapper.selectById(documentId);
+        if (doc == null) throw new BusinessException("404", "知识库文档不存在");
+        // 级联删除解析分块，避免残留孤儿数据
+        chunkMapper.delete(new LambdaQueryWrapper<KnowledgeChunk>()
+                .eq(KnowledgeChunk::getDocumentId, documentId));
+        documentMapper.deleteById(documentId);
+        return Result.success();
+    }
+
     private String str(Object o) { return o == null ? "" : String.valueOf(o).trim(); }
 }

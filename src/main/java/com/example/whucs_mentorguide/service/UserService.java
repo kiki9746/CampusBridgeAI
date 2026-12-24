@@ -14,4 +14,5 @@ public interface UserService {
     Result<?> updateProfile(User user);
     Result<?> getUserInfo(String token);
     Result<?> updatePersonImage(User user);
+    Result<?> changePassword(String authorization, String oldPassword, String newPassword);
 }

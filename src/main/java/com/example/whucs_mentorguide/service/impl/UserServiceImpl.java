@@ -160,4 +160,33 @@ public class UserServiceImpl implements UserService {
         }
         return Result.error("-1", "更新失败");
     }
+
+    /**
+     * 修改密码：兼容原项目明文密码体系（login 以明文 eq 比对），
+     * 因此此处同样以明文校验旧密码、明文保存新密码，避免改密后无法登录。
+     * 后续如整体迁移 BCrypt，应同时改造 login 与本方法。
+     */
+    @Override
+    public Result<?> changePassword(String authorization, String oldPassword, String newPassword) {
+        if (StrUtil.isBlank(authorization)) {
+            return Result.error("-1", "未登录或登录已过期");
+        }
+        if (StrUtil.isBlank(oldPassword) || StrUtil.isBlank(newPassword)) {
+            return Result.error("-1", "原密码和新密码不能为空");
+        }
+        if (newPassword.length() < 6) {
+            return Result.error("-1", "新密码长度不能少于 6 位");
+        }
+        User user = userMapper.selectOne(Wrappers.<User>lambdaQuery()
+                .eq(User::getUsername, authorization.trim()));
+        if (user == null) {
+            return Result.error("-1", "用户不存在");
+        }
+        if (!oldPassword.equals(user.getPassword())) {
+            return Result.error("-1", "原密码错误");
+        }
+        user.setPassword(newPassword);
+        userMapper.updateById(user);
+        return Result.success();
+    }
 }

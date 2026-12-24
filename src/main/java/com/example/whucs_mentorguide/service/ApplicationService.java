@@ -9,4 +9,5 @@ public interface ApplicationService {
     Result<?> myApplications(String authorization);
     Result<?> projectApplications(Long projectId, String authorization);
     Result<?> review(Long applicationId, ApplicationReviewDTO dto, String authorization);
+    Result<?> withdraw(Long applicationId, String authorization);
 }

@@ -154,6 +154,26 @@ public class ApplicationServiceImpl implements ApplicationService {
         return Result.success(application);
     }
 
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public Result<?> withdraw(Long applicationId, String authorization) {
+        User user = authContext.requireRole(authorization, "STUDENT");
+        ProjectApplication application = applicationMapper.selectById(applicationId);
+        if (application == null) {
+            throw new BusinessException("404", "申请记录不存在");
+        }
+        if (!user.getId().equals(application.getStudentId())) {
+            throw new BusinessException("403", "只能撤回本人的项目申请");
+        }
+        if (!"PENDING".equals(application.getStatus())) {
+            throw new BusinessException("400", "只有待审核的申请可以撤回");
+        }
+        application.setStatus("WITHDRAWN");
+        application.setReviewedAt(LocalDateTime.now());
+        applicationMapper.updateById(application);
+        return Result.success(application);
+    }
+
     private void notifyTeacher(Project project, User student, String title, String content, Long relatedId) {
         User teacher = userMapper.selectOne(new LambdaQueryWrapper<User>()
                 .eq(User::getTeacherId, project.getTeacherId()).last("LIMIT 1"));

@@ -6,6 +6,8 @@ import com.example.whucs_mentorguide.service.UserService;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/user")
 public class UserController {
@@ -63,5 +65,14 @@ public class UserController {
     @PostMapping("/updatePersonImage")
     public Result<?> updatePersonImage(@RequestBody User user) {
         return userService.updatePersonImage(user);
+    }
+
+    /** 修改密码：校验旧密码后更新，Authorization 头携带登录用户名 */
+    @PostMapping("/change-password")
+    public Result<?> changePassword(@RequestBody Map<String, String> body,
+                                    @RequestHeader(value = "Authorization", required = false) String authorization) {
+        return userService.changePassword(authorization,
+                body == null ? null : body.get("oldPassword"),
+                body == null ? null : body.get("newPassword"));
     }
 }
