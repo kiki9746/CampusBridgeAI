@@ -19,3 +19,11 @@ frontend.log
 .DS_Store
 Thumbs.db
 *.log
+
+# WorkBuddy 工作区内部数据（记忆日志等，非项目代码）
+.workbuddy/
+*.miora
+
+# 环境变量文件（真实 API Key 等敏感信息，永不入库）
+.env
+.env.*
