@@ -14,8 +14,11 @@ const request = axios.create({
 // 可以自请求发送前对请求做一些处理
 // 比如统一加token，对请求参数统一加密
 request.interceptors.request.use(config => {
-    config.headers['Content-Type'] = 'application/json;charset=utf-8';
-    
+    // FormData 由浏览器自动设置 multipart boundary，不能手动指定 Content-Type
+    if (!(config.data instanceof FormData)) {
+        config.headers['Content-Type'] = 'application/json;charset=utf-8';
+    }
+
     // 从 localStorage 获取 user 对象并添加到请求头
     const userJson = localStorage.getItem('user')
     if (userJson) {

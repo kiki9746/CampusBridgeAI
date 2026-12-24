@@ -4,3 +4,4 @@ export function getDocuments(category) { return request.get('/knowledge/document
 export function uploadDocument(data) { return request.post('/knowledge/documents', data) }
 export function getChunks(id) { return request.get(`/knowledge/documents/${id}/chunks`) }
 export function askKnowledge(question) { return request.post('/knowledge/ask', { question }) }
+export function deleteDocument(id) { return request.delete(`/knowledge/documents/${id}`) }

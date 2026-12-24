@@ -19,3 +19,7 @@ export function addStudentSkill(skillName, skillLevel) {
 export function deleteStudentSkill(id) {
   return request.delete(`/student/skills/${id}`)
 }
+
+export function changePassword(oldPassword, newPassword) {
+  return request.post('/user/change-password', { oldPassword, newPassword })
+}

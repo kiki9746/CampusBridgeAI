@@ -13,3 +13,9 @@ export function auditResource(id, status) { return request.put(`/admin/resources
 export function getAiLogs(limit) { return request.get('/admin/ai/logs', { params: { limit } }) }
 export function getModels() { return request.get('/admin/ai/models') }
 export function toggleModel(id) { return request.put(`/ai/models/${id}/toggle`) }
+export function addModel(data) { return request.post('/admin/ai/models', data) }
+export function testModel(id) { return request.post(`/admin/ai/models/${id}/test`) }
+export function getAgents() { return request.get('/admin/agents') }
+export function toggleAgent(name) { return request.put(`/admin/agents/${name}/toggle`) }
+export function getSettings() { return request.get('/admin/settings') }
+export function saveSettings(data) { return request.put('/admin/settings', data) }

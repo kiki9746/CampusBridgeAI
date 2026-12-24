@@ -15,3 +15,7 @@ export function getTeacher(id) {
 export function searchTeachers(keyword) {
   return request.get('/teachers/search', { params: { keyword } })
 }
+
+export function saveTeacherProfile(data) {
+  return request.put('/teachers/profile', data)
+}
